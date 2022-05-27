@@ -9,7 +9,6 @@ Panels:
         - /LaserScan1/Topic1
         - /Map1/Topic1
         - /LocalCostMapMap1/Topic1
-        - /LocalPath1
       Splitter Ratio: 0.5
     Tree Height: 787
   - Class: rviz_common/Selection
@@ -57,115 +56,32 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /robot_description
-      Enabled: true
+      Enabled: false
       Links:
         All Links Enabled: true
         Expand Joint Details: false
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
-        base_footprint:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        base_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        lidar_1_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        mp_400_caster_wheel_back_left_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        mp_400_caster_wheel_back_right_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        mp_400_caster_wheel_front_left_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        mp_400_caster_wheel_front_right_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        mp_400_fixed_wheel_left_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        mp_400_fixed_wheel_right_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
       Name: RobotModel
       TF Prefix: ""
       Update Interval: 0
-      Value: true
+      Value: false
       Visual Enabled: true
     - Class: rviz_default_plugins/TF
-      Enabled: true
+      Enabled: false
       Frame Timeout: 15
       Frames:
         All Enabled: true
-        base_footprint:
-          Value: true
-        base_link:
-          Value: true
-        lidar_1_link:
-          Value: true
-        map:
-          Value: true
-        mp_400_caster_wheel_back_left_link:
-          Value: true
-        mp_400_caster_wheel_back_right_link:
-          Value: true
-        mp_400_caster_wheel_front_left_link:
-          Value: true
-        mp_400_caster_wheel_front_right_link:
-          Value: true
-        mp_400_fixed_wheel_left_link:
-          Value: true
-        mp_400_fixed_wheel_right_link:
-          Value: true
-        odom:
-          Value: true
       Marker Scale: 1
       Name: TF
       Show Arrows: true
       Show Axes: true
       Show Names: true
       Tree:
-        map:
-          odom:
-            base_footprint:
-              base_link:
-                lidar_1_link:
-                  {}
-                mp_400_caster_wheel_back_left_link:
-                  {}
-                mp_400_caster_wheel_back_right_link:
-                  {}
-                mp_400_caster_wheel_front_left_link:
-                  {}
-                mp_400_caster_wheel_front_right_link:
-                  {}
-                mp_400_fixed_wheel_left_link:
-                  {}
-                mp_400_fixed_wheel_right_link:
-                  {}
+        {}
       Update Interval: 0
-      Value: true
+      Value: false
     - Alpha: 1
       Autocompute Intensity Bounds: true
       Autocompute Value Bounds:
@@ -271,8 +187,8 @@ Visualization Manager:
       Head Diameter: 0.30000001192092896
       Head Length: 0.20000000298023224
       Length: 0.30000001192092896
-      Line Style: Lines
-      Line Width: 0.029999999329447746
+      Line Style: Billboards
+      Line Width: 0.10000000149011612
       Name: LocalPath
       Offset:
         X: 0
@@ -294,13 +210,13 @@ Visualization Manager:
     - Alpha: 1
       Buffer Length: 1
       Class: rviz_default_plugins/Path
-      Color: 239; 41; 41
+      Color: 52; 101; 164
       Enabled: true
       Head Diameter: 0.30000001192092896
       Head Length: 0.20000000298023224
       Length: 0.30000001192092896
-      Line Style: Lines
-      Line Width: 0.029999999329447746
+      Line Style: Billboards
+      Line Width: 0.05000000074505806
       Name: Path
       Offset:
         X: 0
@@ -322,12 +238,12 @@ Visualization Manager:
     - Alpha: 1
       Buffer Length: 1
       Class: rviz_default_plugins/Path
-      Color: 114; 159; 207
+      Color: 173; 127; 168
       Enabled: true
       Head Diameter: 0.30000001192092896
       Head Length: 0.20000000298023224
       Length: 0.30000001192092896
-      Line Style: Lines
+      Line Style: Billboards
       Line Width: 0.029999999329447746
       Name: GlobalPath
       Offset:
@@ -355,8 +271,8 @@ Visualization Manager:
       Head Diameter: 0.30000001192092896
       Head Length: 0.20000000298023224
       Length: 0.30000001192092896
-      Line Style: Lines
-      Line Width: 0.029999999329447746
+      Line Style: Billboards
+      Line Width: 0.05000000074505806
       Name: TranformedGlobalPath
       Offset:
         X: 0
@@ -374,6 +290,32 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /transformed_global_plan
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/Polygon
+      Color: 239; 41; 41
+      Enabled: true
+      Name: GlobalFootprint
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /global_costmap/published_footprint
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/Polygon
+      Color: 138; 226; 52
+      Enabled: true
+      Name: LocalFootprint
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /local_costmap/published_footprint
       Value: true
   Enabled: true
   Global Options:
@@ -421,25 +363,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 16.50825309753418
+      Distance: 9.293059349060059
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: -0.41059163212776184
-        Y: 0.6847565770149231
-        Z: -2.3680644035339355
+        X: 0.8118425011634827
+        Y: 3.473088026046753
+        Z: -0.2639825642108917
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.7303957939147949
+      Pitch: 1.26979660987854
       Target Frame: world
       Value: Orbit (rviz_default_plugins)
-      Yaw: 2.9522616863250732
+      Yaw: 3.022264242172241
     Saved: ~
 Window Geometry:
   Displays:
