@@ -4,6 +4,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include "nav2_costmap_2d/layer.hpp"
 #include "nav2_costmap_2d/layered_costmap.hpp"
+#include <math.h>
 
 namespace my_custom_costmap_namespace_name
 {
@@ -32,6 +33,8 @@ public:
 
   virtual bool isClearable() {return false;}
 
+  bool pointInsideCircle(int x_point, int y_point);
+
 private:
   double last_min_x_, last_min_y_, last_max_x_, last_max_y_;
 
@@ -42,6 +45,15 @@ private:
   int GRADIENT_SIZE = 20;
   // Step of increasing cost per one cell in gradient
   int GRADIENT_FACTOR = 10;
+  
+  // Init Crazy Circle pose
+  float circle_p_x;
+  float circle_p_y;
+  float circle_p_y_delta = 0;
+  bool delta_flag = true;
+  int obstacle_radius = 30;
+  float x_oscilation_height;
+  float y_oscilation_range;
 };
 
 }  // namespace my_custom_costmap_namespace_name

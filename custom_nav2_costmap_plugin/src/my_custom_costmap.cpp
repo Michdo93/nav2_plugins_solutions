@@ -29,6 +29,15 @@ MyCustomCostmap::onInitialize()
   declareParameter("enabled", rclcpp::ParameterValue(true));
   node->get_parameter(name_ + "." + "enabled", enabled_);
 
+  declareParameter("x_oscilation_height", rclcpp::ParameterValue(10.0));
+  node->get_parameter(name_ + "." + "x_oscilation_height", x_oscilation_height);
+
+  declareParameter("y_oscilation_range", rclcpp::ParameterValue(10.0));
+  node->get_parameter(name_ + "." + "y_oscilation_range", y_oscilation_range);
+
+  declareParameter("obstacle_radius", rclcpp::ParameterValue(30));
+  node->get_parameter(name_ + "." + "obstacle_radius", obstacle_radius);
+
   need_recalculation_ = false;
   current_ = true;
 }
@@ -41,33 +50,18 @@ MyCustomCostmap::updateBounds(
   double /*robot_x*/, double /*robot_y*/, double /*robot_yaw*/, double * min_x,
   double * min_y, double * max_x, double * max_y)
 {
-  if (need_recalculation_) {
-    last_min_x_ = *min_x;
-    last_min_y_ = *min_y;
-    last_max_x_ = *max_x;
-    last_max_y_ = *max_y;
-    // For some reason when I make these -<double>::max() it does not
-    // work with Costmap2D::worldToMapEnforceBounds(), so I'm using
-    // -<float>::max() instead.
-    *min_x = -std::numeric_limits<float>::max();
-    *min_y = -std::numeric_limits<float>::max();
-    *max_x = std::numeric_limits<float>::max();
-    *max_y = std::numeric_limits<float>::max();
-    need_recalculation_ = false;
-  } else {
-    double tmp_min_x = last_min_x_;
-    double tmp_min_y = last_min_y_;
-    double tmp_max_x = last_max_x_;
-    double tmp_max_y = last_max_y_;
-    last_min_x_ = *min_x;
-    last_min_y_ = *min_y;
-    last_max_x_ = *max_x;
-    last_max_y_ = *max_y;
-    *min_x = std::min(tmp_min_x, *min_x);
-    *min_y = std::min(tmp_min_y, *min_y);
-    *max_x = std::max(tmp_max_x, *max_x);
-    *max_y = std::max(tmp_max_y, *max_y);
-  }
+
+  last_min_x_ = *min_x;
+  last_min_y_ = *min_y;
+  last_max_x_ = *max_x;
+  last_max_y_ = *max_y;
+  *min_x = -std::numeric_limits<float>::max();
+  *min_y = -std::numeric_limits<float>::max();
+  *max_x = std::numeric_limits<float>::max();
+  *max_y = std::numeric_limits<float>::max();
+
+  need_recalculation_ = true;
+
 }
 
 // The method is called when footprint was changed.
@@ -121,24 +115,69 @@ MyCustomCostmap::updateCosts(
   max_i = std::min(static_cast<int>(size_x), max_i);
   max_j = std::min(static_cast<int>(size_y), max_j);
 
-  // Simply computing one-by-one cost per each cell
-  int gradient_index;
+
+
+  // We calculate new position of circle
+  circle_p_x = x_oscilation_height;
+
+  // Calculate center
+  circle_p_y = (max_j - min_j)/2;
+
+  if (delta_flag){
+    circle_p_y_delta += 10;
+  }else{
+    circle_p_y_delta -= 10;
+  }
+
+  circle_p_y += circle_p_y_delta;
+    
+  if (circle_p_y >= (((max_j - min_j)/2) + y_oscilation_range)){
+    delta_flag = false;
+  }else if (circle_p_y <= (((max_j - min_j)/2) - y_oscilation_range))
+  {
+    delta_flag = true;
+  }
+
+  RCLCPP_WARN(rclcpp::get_logger(
+  "nav2_costmap_2d"), "circle_p_x = %f", circle_p_x);
+  RCLCPP_WARN(rclcpp::get_logger(
+  "nav2_costmap_2d"), "circle_p_y = %f", circle_p_y);
+
+
   for (int j = min_j; j < max_j; j++) {
-    // Reset gradient_index each time when reaching the end of re-calculated window
-    // by OY axis.
-    gradient_index = 0;
     for (int i = min_i; i < max_i; i++) {
       int index = master_grid.getIndex(i, j);
-      // setting the gradient cost
-      unsigned char cost = (LETHAL_OBSTACLE - gradient_index*GRADIENT_FACTOR)%255;
-      if (gradient_index <= GRADIENT_SIZE) {
-        gradient_index++;
-      } else {
-        gradient_index = 0;
+
+      bool result = pointInsideCircle(i, j);
+
+      if (result){
+        master_array[index] = 200;
+      }else{
+        master_array[index] = 1;
       }
-      master_array[index] = cost;
+      
     }
   }
+
+
+
+  
+}
+
+bool
+MyCustomCostmap::pointInsideCircle(int x_point, int y_point)
+{
+
+  int delta_x = abs(circle_p_x - x_point);
+  int delta_y = abs(circle_p_y - y_point);
+  bool delta_x_in = (delta_x <= obstacle_radius);
+  bool delta_y_in = (delta_y <= obstacle_radius);
+  bool inside_circle = (delta_x_in && delta_y_in);
+
+  // RCLCPP_WARN(rclcpp::get_logger(
+  //     "nav2_costmap_2d"), "Point Inside Cicle = %d", inside_circle);
+
+  return inside_circle;
 }
 
 }  // namespace my_custom_costmap_namespace_name

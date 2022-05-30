@@ -42,5 +42,8 @@ global_costmap:
       my_crazy_layer:
         plugin: "MyCrazyCustomCostmapLayer_Plugin_Name"
         enabled: True
+        x_oscilation_height : 700.0
+        y_oscilation_range : 100.0 
+        obstacle_radius : 15
 
 
