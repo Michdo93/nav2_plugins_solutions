@@ -54,6 +54,10 @@
 #include "nav2_util/lifecycle_node.hpp"
 #include "nav2_costmap_2d/costmap_2d_ros.hpp"
 
+#include <math.h>
+
+#define PI 3.14159265
+
 namespace nav2_wavyline_planner_namespace_name
 {
 

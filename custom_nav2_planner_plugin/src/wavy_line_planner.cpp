@@ -121,8 +121,36 @@ nav_msgs::msg::Path WavyLine::createPlan(
 
   for (int i = 0; i < total_number_of_loop; ++i) {
     geometry_msgs::msg::PoseStamped pose;
-    pose.pose.position.x = start.pose.position.x + x_increment * i;
-    pose.pose.position.y = start.pose.position.y + y_increment * i;
+
+    // We only create zig zag if total_number_of_loop > 3
+    float x_sin_increment = 0.0;
+    float y_cos_increment = 0.0;
+    float angle_increment = 2.0 * PI / total_number_of_loop;
+    float i_angle = 0.0;
+
+    if (total_number_of_loop > 3){
+      
+
+      i_angle = angle_increment * i;
+      
+      int A = 4;
+      float frequency = 2.0;
+      x_sin_increment = A * x_increment * sin (i_angle*frequency);
+      y_cos_increment = A * y_increment * cos (i_angle*frequency);
+
+      RCLCPP_WARN(
+      node_->get_logger(), ">>>>>>>> SIN X=%f,COS Y=%f, ANGLE=%f, index=%i", x_sin_increment, y_cos_increment, i_angle, i);
+    }else{
+
+    }
+
+
+    pose.pose.position.x = start.pose.position.x + x_increment * i + x_sin_increment;
+    pose.pose.position.y = start.pose.position.y + y_increment * i + y_cos_increment;
+
+    RCLCPP_WARN(
+      node_->get_logger(), "Pose X=%f, Y=%f, index=%i", pose.pose.position.x, pose.pose.position.y, i);
+
     pose.pose.position.z = 0.0;
     pose.pose.orientation.x = 0.0;
     pose.pose.orientation.y = 0.0;
@@ -136,7 +164,7 @@ nav_msgs::msg::Path WavyLine::createPlan(
   global_path.poses.push_back(goal);
 
         RCLCPP_WARN(
-      node_->get_logger(), "Plann Straight line DONE");
+      node_->get_logger(), ">>>>>>>>>>> Plann WAVY -/-/-/- line DONE");
 
   return global_path;
 }
