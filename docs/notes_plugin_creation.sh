@@ -105,3 +105,28 @@ source install/setup.bash;reset;ros2 launch path_planner_server pathplanner_stra
 # For some reason , we need to set the same name GridBased
 # https://navigation.ros.org/configuration/packages/configuring-planner-server.html
 # 
+
+
+###########################
+# Controller PLUGIN
+###########################
+# Exmplanation: https://github.com/ros-planning/navigation2/tree/b92561bd8deba1589f5739ffffd71594adadc2f4/nav2_regulated_pure_pursuit_controller
+
+cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_cmake custom_nav2_controller_plugin --dependencies rclcpp geometry_msgs nav2_costmap_2d pluginlib nav_msgs nav2_util nav2_core tf2
+
+  
+   
+colcon build --packages-select custom_nav2_costmap_plugin cartographer_slam map_server localization_server path_planner_server custom_nav2_planner_plugin custom_nav2_controller_plugin
+
+  
+# Now we execute
+# Launch and test
+./neobotix_ros2/start_basic_neobotix_sim.sh
+source install/setup.bash;reset;ros2 launch localization_server localization.launch.py
+source install/setup.bash;reset;ros2 launch path_planner_server pathplanner_purepursuit_controller_plugin.launch.py
+  
+  
+  
+  
+  
