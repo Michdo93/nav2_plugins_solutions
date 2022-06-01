@@ -103,3 +103,5 @@ source install/setup.bash;reset;ros2 launch path_planner_server pathplanner_stra
 # GridBased is hardcoded and we need to use that name.
 # https://github.com/ros-planning/navigation2/blob/galactic/nav2_planner/src/planner_server.cpp
 # For some reason , we need to set the same name GridBased
+# https://navigation.ros.org/configuration/packages/configuring-planner-server.html
+# 
