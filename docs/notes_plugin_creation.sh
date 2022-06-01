@@ -82,3 +82,24 @@ nav2_gradient_costmap_plugin/GradientLayer
 
 
 # >>>>> THIS ERROR is becuase the xml name has to be teh same as the one used in the yaml
+
+
+###########################
+# PATH PLANNING PLUGIN
+###########################
+
+cd ~/ros2_ws/src
+ros2 pkg create --build-type ament_cmake custom_nav2_planner_plugin --dependencies rclcpp rclcpp_action rclcpp_lifecycle std_msgs visualization_msgs nav2_util nav2_msgs nav_msgs geometry_msgs builtin_interfaces tf2_ros nav2_costmap_2d nav2_core pluginlib
+
+colcon build --packages-select custom_nav2_costmap_plugin cartographer_slam map_server localization_server path_planner_server custom_nav2_planner_plugin
+
+
+# Now we execute
+# Launch and test
+./neobotix_ros2/start_basic_neobotix_sim.sh
+source install/setup.bash;reset;ros2 launch localization_server localization.launch.py
+source install/setup.bash;reset;ros2 launch path_planner_server pathplanner_straightlineplanner_plugin.launch.py
+
+# GridBased is hardcoded and we need to use that name.
+# https://github.com/ros-planning/navigation2/blob/galactic/nav2_planner/src/planner_server.cpp
+# For some reason , we need to set the same name GridBased
