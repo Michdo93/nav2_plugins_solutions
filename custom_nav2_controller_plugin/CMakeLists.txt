@@ -71,6 +71,6 @@ ament_export_include_directories(include)
 ament_export_libraries(${custom_nav2_controller_plugin_name})
 ament_export_dependencies(${dependencies})
 
-pluginlib_export_plugin_description_file(nav2_core regulated_pure_pursuit_controller_info_xml)
+pluginlib_export_plugin_description_file(nav2_core regulated_pure_pursuit_controller_info.xml)
 
 ament_package()

@@ -23,5 +23,6 @@
 
   <export>
     <build_type>ament_cmake</build_type>
+    <nav2_core plugin="${prefix}/regulated_pure_pursuit_controller_info.xml" />
   </export>
 </package>
